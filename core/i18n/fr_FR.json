@@ -1,0 +1,9 @@
+{
+  "plugins/renaultev/plugin_info/configuration.php": {
+    "Pays / Locale MyRenault": "Pays / Locale MyRenault",
+    "Email du compte MyRenault / MyDacia": "Email du compte MyRenault / MyDacia",
+    "Mot de passe": "Mot de passe",
+    "Tester la connexion": "Tester la connexion",
+    "Port du démon Python": "Port du démon Python"
+  }
+}

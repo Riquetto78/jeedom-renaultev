@@ -1,0 +1,198 @@
+.renaultev-widget {
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+[data-version="dashboard"] .renaultev-widget {
+  min-width: 0;
+  width: 100%;
+}
+.renaultev-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.renaultev-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+}
+.renaultev_ins_badge {
+  margin-left: auto;
+}
+.renaultev-badge {
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(128, 128, 128, 0.2);
+}
+.renaultev-badge.ok { background: #16a34a !important; color: #ffffff !important; font-weight: 700 !important; }
+.renaultev-badge.warn { background: #dc2626 !important; color: #ffffff !important; font-weight: 700 !important; }
+.renaultev-badge.bordeaux { background: #800020 !important; color: #ffffff !important; font-weight: 700 !important; }
+.renaultev-badge.info { background: #0284c7 !important; color: #ffffff !important; font-weight: 700 !important; }
+.renaultev-next-slot {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+.renaultev-mode-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.renaultev-mode-wrap.has-planning .renaultev_mode_badge {
+  cursor: help;
+}
+.renaultev-planning-tooltip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 11px;
+  line-height: 1.3;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  min-width: 175px;
+  max-height: none;
+}
+.renaultev-mode-wrap.has-planning:hover .renaultev-planning-tooltip {
+  display: block;
+}
+
+.renaultev-main {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+.renaultev-car-box {
+  flex: 0 1 268px;
+  min-width: 170px;
+  text-align: center;
+}
+.renaultev-car-box img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+}
+.renaultev-car-box .renaultev-bat-bar {
+  height: 20px;
+  border-radius: 10px;
+  margin: 6px 0 6px;
+}
+.renaultev-metrics {
+  flex: 1 1 0;
+  min-width: 95px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(85px, 1fr));
+  gap: 6px;
+}
+.renaultev-metrics.single-col {
+  flex: 1 1 0;
+  min-width: 95px;
+  max-width: none;
+  grid-template-columns: 1fr;
+}
+.renaultev-plan-line {
+  white-space: nowrap;
+}
+.renaultev-metric {
+  background: rgba(128, 128, 128, 0.12);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+.renaultev-metric-wide {
+  grid-column: 1 / -1;
+}
+.renaultev-metric .lbl {
+  font-size: 10px;
+  opacity: 0.75;
+  display: block;
+}
+.renaultev-metric .val {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.renaultev-bat-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(128, 128, 128, 0.25);
+  margin: 8px 0 4px;
+  overflow: hidden;
+}
+.renaultev-bat-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #10b981);
+  transition: width 0.3s ease;
+}
+@keyframes renaultev-charge-flow {
+  0% { background-position: 0 0; }
+  100% { background-position: 28px 0; }
+}
+.renaultev-bat-fill.charging {
+  background-color: #16a34a;
+  background-image: linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.3) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.3) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 28px 28px;
+  animation: renaultev-charge-flow 1.1s linear infinite;
+}
+
+.renaultev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 5px;
+  margin-top: 8px;
+}
+.renaultev-actions .btn {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+.renaultev-clim-ctrl {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+}
+.renaultev-clim-ctrl .renaultev_clim_temp_sel {
+  height: 22px;
+  padding: 0 4px;
+  font-size: 11px;
+  line-height: 20px;
+  min-width: 64px;
+  text-align: center;
+}
+.renaultev-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 10px;
+  opacity: 0.75;
+}

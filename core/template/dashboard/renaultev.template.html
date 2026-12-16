@@ -1,0 +1,335 @@
+<div class="eqLogic eqLogic-widget allowResize #custom_layout# #eqLogic_class# #class# #category#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" style="width:#width#;height:#height#;#style#">
+  <link rel="stylesheet" href="plugins/renaultev/data/css/renaultev.template.css?v=11" />
+  <div class="widget-name" style="text-align:center;">
+    <span style="color:#background-color#" title="#alert_name#"><i class='#alert_icon#'></i></span>
+    <span class="cmd refresh pull-right cursor" data-cmd_id="#action_refresh_id#"><i class="fas fa-sync"></i></span>
+    <span class="reportModeVisible">#name_display# <span class="object_name">#object_name#</span></span>
+    <a href="#eqLink#" class="reportModeHidden">#name_display# <span class="object_name">#object_name#</span></a>
+  </div>
+  <div class="renaultev-widget">
+    <div class="renaultev-header">
+      <div class="renaultev-badges">
+        <span class="renaultev-badge renaultev_lock_badge" style="display:none;"></span>
+        <span class="renaultev-badge renaultev_plug_badge"></span>
+        <span class="renaultev-mode-wrap" style="display:none;">
+          <span class="renaultev-badge renaultev_mode_badge"></span>
+          <div class="renaultev-planning-tooltip"></div>
+        </span>
+        <span class="renaultev-next-slot" style="display:none;"></span>
+        <span class="renaultev-badge renaultev_ins_badge" style="display:none;"></span>
+      </div>
+    </div>
+
+    <div class="renaultev-main">
+      <div class="renaultev-car-box">
+        <img class="renaultev_car_img" src="#vehicle_image#" alt="#vehicle_model#" />
+        <div class="renaultev_sched_row" style="font-size:11px;margin-top:4px;opacity:0.92;line-height:1.35;display:none;"></div>
+        <div class="renaultev-bat-bar" title="Batterie HV #batteryChargeHV#%">
+          <div class="renaultev-bat-fill" style="width:#batteryChargeHV#%;"></div>
+        </div>
+        <div>
+          <strong>#batteryChargeHV#%</strong>
+          <span class="renaultev_kwh_wrap"> (#batteryRemainKwh# kWh)</span>
+        </div>
+        <div class="renaultev_chg_row" style="font-size:11px;margin-top:2px;opacity:0.9;white-space:nowrap;display:none;">
+          <i class="fas fa-bolt"></i> <span class="renaultev_chg_pwr">--</span><span class="renaultev_chg_dur_wrap"> · <i class="fas fa-clock"></i> <span class="renaultev_chg_dur">--</span></span>
+        </div>
+      </div>
+
+      <div class="renaultev-metrics">
+        <div class="renaultev-metric" data-tile="odometer" style="display:none;"><span class="lbl">Odomètre</span><span class="val renaultev_val_odometer"></span></div>
+        <div class="renaultev-metric" data-tile="chargeMode" style="display:none;"><span class="lbl">Mode de charge</span><span class="val renaultev_val_chargeMode"></span></div>
+        <div class="renaultev-metric" data-tile="rangeEV" style="display:none;"><span class="lbl">Autonomie EV</span><span class="val renaultev_val_rangeEV"></span></div>
+        <div class="renaultev-metric" data-tile="climate" style="display:none;"><span class="lbl">Climatisation</span><span class="val renaultev_val_climate"></span></div>
+        <div class="renaultev-metric" data-tile="batteryTemp" style="display:none;"><span class="lbl">Temp. batterie</span><span class="val renaultev_val_batteryTemp"></span></div>
+        <div class="renaultev-metric" data-tile="power" style="display:none;"><span class="lbl">Puissance charge</span><span class="val renaultev_val_power"></span></div>
+        <div class="renaultev-metric" data-tile="remainingTime" style="display:none;"><span class="lbl">Durée restante</span><span class="val renaultev_val_remainingTime"></span></div>
+        <div class="renaultev-metric" data-tile="chargeLimitMax" style="display:none;"><span class="lbl">Limite SoC max</span><span class="val renaultev_val_chargeLimitMax"></span></div>
+        <div class="renaultev-metric" data-tile="externalTemp" style="display:none;"><span class="lbl">Temp. extérieure</span><span class="val renaultev_val_externalTemp"></span></div>
+      </div>
+    </div>
+
+    <div class="renaultev-actions">
+      <button class="btn btn-default cmd" data-cmd_id="#action_refresh_id#" title="Rafraîchir"><i class="fas fa-sync"></i></button>
+      <div class="renaultev-clim-ctrl">
+        <select class="form-control input-sm renaultev_clim_temp_sel" title="Température cible climatisation (°C)">
+          <option value="16">16°C</option>
+          <option value="17">17°C</option>
+          <option value="18">18°C</option>
+          <option value="19">19°C</option>
+          <option value="19.5">19.5°C</option>
+          <option value="20">20°C</option>
+          <option value="20.5">20.5°C</option>
+          <option value="21">21°C</option>
+          <option value="21.5">21.5°C</option>
+          <option value="22">22°C</option>
+          <option value="22.5">22.5°C</option>
+          <option value="23">23°C</option>
+          <option value="24">24°C</option>
+          <option value="25">25°C</option>
+          <option value="26">26°C</option>
+        </select>
+        <button class="btn btn-info renaultev_clim_start_btn" title="Démarrer climatisation"><i class="fas fa-fan"></i> Clim</button>
+      </div>
+      <button class="btn btn-default cmd" data-cmd_id="#action_stopClimate_id#" title="Arrêter climatisation"><i class="fas fa-power-off"></i></button>
+      <button class="btn btn-success cmd" data-cmd_id="#action_startCharging_id#" title="Démarrer la charge"><i class="fas fa-bolt"></i></button>
+      <button class="btn btn-danger cmd" data-cmd_id="#action_stopCharging_id#" title="Arrêter la charge"><i class="fas fa-stop"></i></button>
+      <button class="btn btn-default cmd" data-cmd_id="#action_setChargeModeAlways_id#" title="Mode charge immédiate"><i class="fas fa-play"></i> Immédiat</button>
+      <button class="btn btn-default cmd" data-cmd_id="#action_setChargeModeSchedule_id#" title="Mode charge différée"><i class="fas fa-clock"></i> Différé</button>
+    </div>
+
+    <div class="renaultev-footer">
+      <span class="renaultev_pos_wrap"><a class="renaultev_pos_link" target="_blank" href="#"><i class="fas fa-map-marker-alt"></i> Position</a></span>
+      <span>Màj : <span class="renaultev_last_comm">#lastCommunication#</span></span>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var $el = $('.eqLogic[data-eqLogic_uid="#uid#"]');
+    var lockedRaw = '#locked#';
+    var plugged = Number('#pluged#') === 1;
+    var charging = Number('#charging#') === 1;
+    var climActive = Number('#climateActive#') === 1;
+    var chargeMode = ('#chargeMode#' || '').trim();
+    var lat = Number('#lat#');
+    var lon = Number('#long#');
+
+    if (lockedRaw !== '') {
+      var locked = Number(lockedRaw) === 1;
+      $el.find('.renaultev_lock_badge')
+        .show()
+        .toggleClass('ok', locked)
+        .toggleClass('warn', !locked)
+        .text(locked ? 'Verrouillée' : 'Ouverte');
+    }
+
+    var $plugBadge = $el.find('.renaultev_plug_badge');
+    if (charging) {
+      $plugBadge.css('visibility', 'visible').removeClass('info warn').addClass('ok').text('En charge');
+    } else if (plugged) {
+      $plugBadge.css('visibility', 'visible').removeClass('ok warn').addClass('info').text('Branchée');
+    } else {
+      $plugBadge.css('visibility', 'hidden').removeClass('ok warn info').text('Branchée');
+    }
+
+    if (chargeMode) {
+      var isSched = chargeMode === 'schedule_mode' || chargeMode === 'scheduled';
+      $el.find('.renaultev-mode-wrap').show();
+      $el.find('.renaultev_mode_badge')
+        .toggleClass('info', !isSched)
+        .text(isSched ? 'Différé' : 'Immédiat');
+    }
+
+    $el.find('.renaultev_car_img').attr('src', plugged ? '#vehicle_image_plugged#' : '#vehicle_image#');
+    $el.find('.renaultev-bat-fill').toggleClass('charging', charging);
+
+    var kwhRaw = ('#batteryRemainKwh#' || '').trim();
+    if (!kwhRaw || isNaN(Number(kwhRaw))) {
+      $el.find('.renaultev_kwh_wrap').hide();
+    }
+
+    function setTile(name, enabled, textVal) {
+      var $t = $el.find('.renaultev-metric[data-tile="' + name + '"]');
+      if (enabled && textVal !== null && textVal !== '') {
+        $t.find('.renaultev_val_' + name).text(textVal);
+        $t.show();
+      } else {
+        $t.hide();
+      }
+    }
+
+    var rangeEvRaw = ('#rangeEV#' || '').trim();
+    var odoRaw = ('#odometer#' || '').trim();
+    var batTempRaw = ('#batteryTemp#' || '').trim();
+    var extTempRaw = ('#externalTemperature#' || '').trim();
+    var limMaxRaw = ('#chargeLimitMax#' || '').trim();
+    var schedVehRaw = (`#chargeSchedules#` || '').trim();
+    var climRaw = ('#climateActive#' || '').trim();
+
+    var isSchedMode = chargeMode === 'schedule_mode' || chargeMode === 'scheduled';
+    var modeLabel = chargeMode ? (isSchedMode ? 'Différé' : 'Immédiat') : '';
+    var climTxt = '';
+    if (climRaw !== '') {
+      climTxt = climActive ? 'Active' : 'Arrêtée';
+      if (extTempRaw !== '') climTxt += ' (' + extTempRaw + '°C)';
+    }
+
+    function fmtEndTime(minVal) {
+      var m = Math.max(0, Math.round(minVal));
+      if (m === 0) return 'Atteint';
+      var d = new Date(Date.now() + m * 60000);
+      var hh = d.getHours();
+      var mm = d.getMinutes();
+      return (hh < 10 ? '0' : '') + hh + 'h' + (mm < 10 ? '0' : '') + mm;
+    }
+
+    var rtPwr = Number('#realTimePowerKw#');
+    var lastAcPwr = Number('#lastAcChargePowerKw#');
+    var curDur = Number('#estimatedCurrentChargeDuration#');
+    var pwrVal = (!isNaN(rtPwr) && rtPwr > 0) ? rtPwr : ((!isNaN(lastAcPwr) && lastAcPwr > 0) ? lastAcPwr : NaN);
+    var dispPwr = !isNaN(pwrVal) ? (pwrVal + ' kW') : '';
+
+    setTile('rangeEV', Number('#tile_rangeEV#') === 1, rangeEvRaw !== '' ? (rangeEvRaw + ' km') : '');
+    setTile('odometer', Number('#tile_odometer#') === 1, odoRaw !== '' ? (odoRaw + ' km') : '');
+    setTile('chargeMode', Number('#tile_chargeMode#') === 1, modeLabel);
+    setTile('climate', Number('#tile_climate#') === 1, climTxt);
+    setTile('batteryTemp', Number('#tile_batteryTemp#') === 1, batTempRaw !== '' ? (batTempRaw + ' °C') : '');
+    setTile('power', Number('#tile_power#') === 1, dispPwr);
+    setTile('remainingTime', Number('#tile_remainingTime#') === 1, (charging && !isNaN(curDur) && curDur > 0) ? (curDur + ' min (' + fmtEndTime(curDur) + ')') : '');
+    setTile('chargeLimitMax', Number('#tile_chargeLimitMax#') === 1, limMaxRaw !== '' ? (limMaxRaw + ' %') : '');
+    setTile('externalTemp', Number('#tile_externalTemp#') === 1, extTempRaw !== '' ? (extTempRaw + ' °C') : '');
+
+    var visibleTileCount = $el.find('.renaultev-metrics .renaultev-metric:visible').length;
+    $el.find('.renaultev-metrics').toggleClass('single-col', visibleTileCount > 0 && visibleTileCount <= 2);
+
+    var $modeWrap = $el.find('.renaultev-mode-wrap');
+    var $planTip = $el.find('.renaultev-planning-tooltip');
+    var $nextSlot = $el.find('.renaultev-next-slot');
+
+    function computeNextSlotLabel(linesArr) {
+      var dayMap = { 'lundi': 1, 'mardi': 2, 'mercredi': 3, 'jeudi': 4, 'vendredi': 5, 'samedi': 6, 'dimanche': 0 };
+      var shortDays = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+      var now = new Date();
+      var nowDay = now.getDay();
+      var nowMin = now.getHours() * 60 + now.getMinutes();
+      var best = null;
+
+      linesArr.forEach(function (ln) {
+        var m = ln.match(/^([A-Za-zÀ-ÿ]+)\s*:\s*(\d{2}):(\d{2})(?:\s*-\s*(\d{2}):(\d{2}))?/);
+        if (!m) return;
+        var dIdx = dayMap[m[1].toLowerCase()];
+        if (dIdx === undefined) return;
+        var sMin = parseInt(m[2], 10) * 60 + parseInt(m[3], 10);
+        var eMin = (m[4] !== undefined) ? (parseInt(m[4], 10) * 60 + parseInt(m[5], 10)) : sMin;
+        var timeRange = m[2] + ':' + m[3] + (m[4] !== undefined ? (' - ' + m[4] + ':' + m[5]) : '');
+
+        var dayDiff = (dIdx - nowDay + 7) % 7;
+        // Vérifier si le créneau est actuellement en cours
+        if (dayDiff === 0 && eMin > sMin && nowMin >= sMin && nowMin < eMin) {
+          best = { delta: -1, text: 'En cours : ' + timeRange };
+          return;
+        }
+        var delta = dayDiff * 1440 + (sMin - nowMin);
+        if (delta <= 0) {
+          delta += 7 * 1440;
+          dayDiff = (dayDiff === 0) ? 7 : dayDiff;
+        }
+        if (!best || (best.delta >= 0 && delta < best.delta)) {
+          var prefix = (dayDiff === 0) ? "Auj." : (dayDiff === 1 ? "Dem." : shortDays[dIdx]);
+          best = { delta: delta, text: prefix + ' ' + timeRange };
+        }
+      });
+      return best ? best.text : '';
+    }
+
+    if (isSchedMode && schedVehRaw !== '') {
+      var lines = schedVehRaw.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (lines.length > 0) {
+        var htmlLines = lines.map(function (ln) {
+          var idx = ln.indexOf(':');
+          if (idx > 0) {
+            var dayPart = $('<div>').text(ln.slice(0, idx).trim()).html();
+            var timePart = $('<div>').text(ln.slice(idx + 1).trim()).html();
+            return '<div class="renaultev-plan-line"><strong>' + dayPart + '</strong> : ' + timePart + '</div>';
+          }
+          return '<div class="renaultev-plan-line">' + $('<div>').text(ln).html() + '</div>';
+        }).join('');
+        $planTip.html(htmlLines);
+        $modeWrap.addClass('has-planning');
+        var nextTxt = computeNextSlotLabel(lines);
+        if (nextTxt) {
+          $nextSlot.html('<i class="fas fa-clock"></i> ' + $('<div>').text(nextTxt).html()).show();
+        } else {
+          $nextSlot.hide();
+        }
+      } else {
+        $modeWrap.removeClass('has-planning');
+        $nextSlot.hide();
+      }
+    } else {
+      $modeWrap.removeClass('has-planning');
+      $nextSlot.hide();
+    }
+
+    var insEnabled = Number('#ins_enabled#') === 1;
+    if (insEnabled) {
+      var insAlert = Number('#insAlert#') === 1;
+      var insDeltaPct = ('#insDeltaPct#' || '').trim();
+      var insMsg = ('#insAlertMessage#' || '').trim();
+      var $ins = $el.find('.renaultev_ins_badge');
+      var pctTxt = '';
+      if (insDeltaPct !== '' && !isNaN(Number(insDeltaPct))) {
+        var n = Number(insDeltaPct);
+        pctTxt = ' ' + (n > 0 ? '+' : '') + n + '%';
+      }
+      $ins.show()
+        .toggleClass('bordeaux', insAlert)
+        .toggleClass('ok', !insAlert)
+        .attr('title', insMsg || 'Suivi assurance petit rouleur')
+        .text('Assur.' + pctTxt);
+    }
+
+    if (charging) {
+      $el.find('.renaultev_chg_pwr').text(dispPwr || '--');
+      $el.find('.renaultev_chg_dur').text(!isNaN(curDur) && curDur > 0 ? ('Fin ' + fmtEndTime(curDur)) : '--');
+      $el.find('.renaultev_chg_dur_wrap').show();
+      $el.find('.renaultev_chg_row').show();
+    } else if (plugged) {
+      $el.find('.renaultev_chg_pwr').text(dispPwr || '--');
+      $el.find('.renaultev_chg_dur_wrap').hide();
+      $el.find('.renaultev_chg_row').show();
+    } else {
+      $el.find('.renaultev_chg_row').hide();
+    }
+
+    var schedSummary = ('#jeedom_sched_summary#' || '').trim();
+    if (schedSummary) {
+      $el.find('.renaultev_sched_row').html('<i class="fas fa-calendar-alt" style="color:#f59e0b;"></i> ' + schedSummary).show();
+    } else {
+      $el.find('.renaultev_sched_row').hide();
+    }
+
+    var rawLastComm = ('#lastCommunication#' || '').trim();
+    if (rawLastComm) {
+      var dComm = new Date(rawLastComm);
+      if (!isNaN(dComm.getTime())) {
+        var pad2 = function (v) { return (v < 10 ? '0' : '') + v; };
+        var fmtComm = pad2(dComm.getDate()) + '/' + pad2(dComm.getMonth() + 1) + '/' + dComm.getFullYear()
+          + ' ' + pad2(dComm.getHours()) + ':' + pad2(dComm.getMinutes());
+        $el.find('.renaultev_last_comm').text(fmtComm);
+      }
+    }
+
+    if (!isNaN(lat) && !isNaN(lon) && (lat !== 0 || lon !== 0)) {
+      $el.find('.renaultev_pos_link').attr('href', 'https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=17/' + lat + '/' + lon);
+    } else {
+      $el.find('.renaultev_pos_wrap').hide();
+    }
+
+    var $tempSel = $el.find('.renaultev_clim_temp_sel');
+    var initTemp = String(Number('#climateSetpoint#') || 21);
+    if ($tempSel.find('option[value="' + initTemp + '"]').length === 0) {
+      $tempSel.append($('<option>', { value: initTemp, text: initTemp + '°C' }));
+    }
+    $tempSel.val(initTemp);
+
+    $el.find('.renaultev_clim_start_btn').off('click').on('click', function () {
+      var tempCmdId = '#action_startClimateTemp_id#';
+      var fallbackCmdId = '#action_startClimate_id#';
+      var chosen = Number($tempSel.val()) || 21;
+      if (tempCmdId) {
+        jeedom.cmd.execute({ id: tempCmdId, value: { slider: chosen } });
+      } else if (fallbackCmdId) {
+        jeedom.cmd.execute({ id: fallbackCmdId });
+      }
+    });
+
+    $el.find('.cmd[data-cmd_id]').off('click').on('click', function () {
+      var cid = $(this).data('cmd_id');
+      if (cid) {
+        jeedom.cmd.execute({ id: cid });
+      }
+    });
+  })();
+  </script>
+</div>

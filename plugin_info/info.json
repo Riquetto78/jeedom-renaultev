@@ -1,0 +1,33 @@
+{
+  "id": "renaultev",
+  "name": "Renault EV",
+  "description": {
+    "fr_FR": "Plugin Jeedom générique pour véhicules Renault, Dacia et Mobilize (API MyRenault / Kamereon) : batterie, charge, climatisation, programmation de charge Jeedom, suivi assurance petit rouleur et mode live.",
+    "en_US": "Generic Jeedom plugin for Renault, Dacia and Mobilize vehicles (MyRenault / Kamereon API): battery, charging, climate control, Jeedom charge schedules, low-mileage insurance tracking and live mode."
+  },
+  "licence": "GPLv3",
+  "author": "Eric",
+  "require": "4.4",
+  "category": "devicecommunication",
+  "hasDependency": true,
+  "maxDependancyInstallTime": 15,
+  "hasOwnDeamon": true,
+  "changelog": "https://github.com/Riquetto78/jeedom-renaultev/blob/main/docs/#language#/changelog.md",
+  "documentation": "https://github.com/Riquetto78/jeedom-renaultev/blob/main/docs/#language#/index.md",
+  "language": [
+    "fr_FR",
+    "en_US"
+  ],
+  "compatibility": [
+    "jeedomboard",
+    "smart",
+    "rpi",
+    "docker",
+    "diy",
+    "v4"
+  ],
+  "os": {
+    "min": 11,
+    "max": 12.99
+  }
+}
