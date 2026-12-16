@@ -824,7 +824,9 @@ class renaultev extends eqLogic
         if ($img === '') {
             $img = 'generic_ev.svg';
         }
-        $replace['#vehicle_image#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . $img;
+        $imgPath = __DIR__ . '/../../data/img/vehicles/' . $img;
+        $imgVer = file_exists($imgPath) ? ('?v=' . filemtime($imgPath)) : '';
+        $replace['#vehicle_image#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . $img . $imgVer;
 
         $imgPlugged = basename((string)$this->getConfiguration('vehicleImagePlugged', ''));
         if ($imgPlugged === '') {
@@ -832,7 +834,9 @@ class renaultev extends eqLogic
             $autoPath = __DIR__ . '/../../data/img/vehicles/' . $autoPlugged;
             $imgPlugged = file_exists($autoPath) ? $autoPlugged : $img;
         }
-        $replace['#vehicle_image_plugged#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . $imgPlugged;
+        $imgPluggedPath = __DIR__ . '/../../data/img/vehicles/' . $imgPlugged;
+        $imgPluggedVer = file_exists($imgPluggedPath) ? ('?v=' . filemtime($imgPluggedPath)) : '';
+        $replace['#vehicle_image_plugged#'] = 'plugins/' . self::PLUGIN_ID . '/data/img/vehicles/' . $imgPlugged . $imgPluggedVer;
         $replace['#vehicle_model#'] = (string)$this->getConfiguration('vehicleModel', $this->getName());
         $replace['#ins_enabled#'] = intval($this->getConfiguration('insEnabled', 0));
         $replace['#ins_annual_max_km#'] = floatval($this->getConfiguration('insAnnualMaxKm', 0));
