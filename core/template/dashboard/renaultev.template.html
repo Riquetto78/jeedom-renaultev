@@ -255,6 +255,7 @@
     if (insEnabled) {
       var insAlert = Number('#insAlert#') === 1;
       var insDeltaPct = ('#insDeltaPct#' || '').trim();
+      var insRemRaw = ('#insRemainingKm#' || '').trim();
       var insMsg = ('#insAlertMessage#' || '').trim();
       var $ins = $el.find('.renaultev_ins_badge');
       var pctTxt = '';
@@ -262,11 +263,16 @@
         var n = Number(insDeltaPct);
         pctTxt = ' ' + (n > 0 ? '+' : '') + n + '%';
       }
+      var remTxt = '';
+      if (insRemRaw !== '' && !isNaN(Number(insRemRaw))) {
+        var rKm = Math.round(Number(insRemRaw));
+        remTxt = (rKm >= 0) ? (' · reste ' + rKm + ' km') : (' · dépassé ' + Math.abs(rKm) + ' km');
+      }
       $ins.show()
         .toggleClass('bordeaux', insAlert)
         .toggleClass('ok', !insAlert)
         .attr('title', insMsg || 'Suivi assurance petit rouleur')
-        .text('Assur.' + pctTxt);
+        .text('Assur.' + pctTxt + remTxt);
     }
 
     if (charging) {
