@@ -71,7 +71,7 @@ Fournit les URLs HTTP (`liveStart` / `liveStop`) à appeler depuis un scénario 
 - **Barre de badges** :
   - État **Verrouillée / Ouverte** *(si supporté par le véhicule)*, **Branchée / En charge**.
   - Badge **Immédiat / Différé** : en mode **Différé**, le **prochain créneau horaire** s'affiche à côté du badge et **l'intégralité du planning hebdomadaire** (`Jour : HH:MM - HH:MM`) apparaît au survol de la souris.
-  - Badge **Assurance** (`Assur. ±X%`) collé au bord droit (vert si conforme, bordeaux en alerte), avec détail complet au survol.
+  - Badge **Assurance** (`Assur. ±X% · reste Y km`) collé au bord droit (vert si conforme, bordeaux en alerte), avec détail complet au survol.
 - **Visuel & Batterie** : bascule automatique d'image débranchée/branchée, barre de charge HV animée pendant la recharge, puissance et heure estimée de fin.
 - **Actions rapides** : rafraîchir, sélecteur de température (`16–26 °C`) juste au-dessus du bouton **Clim**, arrêt clim, démarrer/arrêter la charge, mode **Immédiat** / **Différé**.
 - **Pied de widget** : lien **Position** (OpenStreetMap) et date de dernière mise à jour en heure locale (`JJ/MM/AAAA HH:MM`).

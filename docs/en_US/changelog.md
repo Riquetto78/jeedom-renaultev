@@ -1,5 +1,9 @@
 # Changelog — Renault EV (`renaultev`)
 
+## v1.0.1 (2026-12-31)
+- Dashboard widget: display remaining km to annual contract limit directly in the **Insurance** badge (`Assur. ±X% · reste Y km` / `· dépassé Y km`).
+- Vehicle images: automatic `filemtime` cache-busting (`?v=<filemtime>`) so replacing an image with the same filename updates immediately in browsers.
+
 ## v1.0.0 (2026-12-16)
 - Initial release of the generic **Renault EV** Jeedom plugin (Renault, Dacia, Mobilize) powered by Python 3 (`renault-api` + `aiohttp`) and PHP 8.
 - Isolated Python virtualenv daemon (default port `8096`), hardened credential handling (`0600` config deleted on startup, `X-API-Key`) and 30-min Gigya anti-lockout backoff.

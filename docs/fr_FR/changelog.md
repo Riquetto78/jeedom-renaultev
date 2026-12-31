@@ -1,5 +1,9 @@
 # Changelog — Renault EV (`renaultev`)
 
+## v1.0.1 (2026-12-31)
+- Widget Dashboard : affichage du kilométrage restant avant la limite annuelle directement dans le badge **Assurance** (`Assur. ±X% · reste Y km` ou `· dépassé Y km`).
+- Images véhicule : ajout d'un cache-busting automatique (`?v=<filemtime>`) sur les images débranchée et branchée pour rafraîchir immédiatement le cache navigateur lors d'un remplacement d'image sous le même nom.
+
 ## v1.0.0 (2026-12-16)
 - Première version complète du plugin générique **Renault EV** (Renault, Dacia, Mobilize) basé sur Python 3 (`renault-api` + `aiohttp`) et PHP 8.
 - Démon Python isolé (`venv` via `packages.json` `post-install`, port par défaut `8096`), configuration sécurisée (`0600` supprimée au démarrage, `X-API-Key`) et protection anti-verrouillage Gigya (backoff 30 min sur `403042`/`403120`).
