@@ -1,7 +1,7 @@
 # Changelog — Renault EV (`renaultev`)
 
 ## v1.0.1 (2026-12-31)
-- Dashboard widget: display remaining km to annual contract limit directly in the **Insurance** badge (`Assur. ±X% · reste Y km` / `· dépassé Y km`).
+- Dashboard widget: display mileage delta vs expected pace directly in the **Insurance** badge (`Assur. ±X% (±Y km)`).
 - Vehicle images: automatic `filemtime` cache-busting (`?v=<filemtime>`) so replacing an image with the same filename updates immediately in browsers.
 
 ## v1.0.0 (2026-12-16)
