@@ -84,6 +84,16 @@ $locales = [
                 <input class="configKey form-control" data-l1key="port_server" type="number" min="1024" max="65535" placeholder="8096" />
             </div>
         </div>
+        <hr />
+        <div class="form-group">
+            <label class="col-lg-4 control-label">{{Soutenir le développement}}</label>
+            <div class="col-lg-8">
+                <a href="https://ko-fi.com/riquet78" target="_blank" rel="noopener noreferrer" class="btn btn-default" style="background-color:#FF5E5B;border-color:#FF5E5B;color:#fff;">
+                    <i class="fas fa-coffee"></i> {{M'offrir un café sur Ko-fi}}
+                </a>
+                <span class="help-block" style="margin:6px 0 0;">{{Ce plugin est gratuit et open-source. Si vous l'appréciez, vous pouvez soutenir sa maintenance sur Ko-fi.}}</span>
+            </div>
+        </div>
     </fieldset>
 </form>
 

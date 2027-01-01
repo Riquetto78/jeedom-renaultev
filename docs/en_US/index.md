@@ -54,3 +54,9 @@ Create a device under **Plugins → Communication → Renault EV** and configure
 ## About Development
 
 This plugin's code was generated with AI under the author's supervision.
+
+## Support Development
+
+This plugin is free and open-source. If you find it useful and want to support ongoing maintenance and updates:
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/riquet78)

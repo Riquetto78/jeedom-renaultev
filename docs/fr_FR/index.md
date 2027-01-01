@@ -141,3 +141,9 @@ Fournit les URLs HTTP (`liveStart` / `liveStop`) à appeler depuis un scénario 
 ## À propos du développement
 
 Le code de ce plugin est généré par IA sous la supervision de l'auteur.
+
+## Soutenir le développement
+
+Ce plugin est gratuit et open-source. Si vous l'appréciez et souhaitez soutenir sa maintenance et ses évolutions :
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/riquet78)

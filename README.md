@@ -1,5 +1,7 @@
 # Renault EV — Plugin Jeedom pour Renault, Dacia & Mobilize
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/riquet78)
+
 Plugin Jeedom **100 % Python 3 (`aiohttp`) + PHP 8** basé sur [`renault-api`](https://github.com/hacf-fr/renault-api) (authentification Gigya + API Kamereon), couvrant l'ensemble des véhicules électriques et hybrides rechargeables compatibles MyRenault / MyDacia (**Zoé Phase 1 & Phase 2**, **Mégane E-Tech**, **Scénic E-Tech**, **R5 E-Tech**, **Twingo E-Tech**, **Kangoo E-Tech**, **Dacia Spring**, etc.).
 
 ## Fonctionnalités principales
@@ -20,6 +22,10 @@ Plugin Jeedom **100 % Python 3 (`aiohttp`) + PHP 8** basé sur [`renault-api`](h
 
 - [Documentation française](docs/fr_FR/index.md) · [Changelog FR](docs/fr_FR/changelog.md)
 - [English documentation](docs/en_US/index.md) · [Changelog EN](docs/en_US/changelog.md)
+
+## Soutenir le développement
+
+Ce plugin est gratuit et open-source. Si vous l'appréciez et souhaitez soutenir sa maintenance : [M'offrir un café sur Ko-fi](https://ko-fi.com/riquet78).
 
 ## Licence
 
