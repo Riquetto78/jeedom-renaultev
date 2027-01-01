@@ -210,6 +210,17 @@ if (empty($vehicleImgs)) {
                                 </div>
                             </div>
                         </div>
+
+                        <legend><i class="fas fa-coffee"></i> {{Soutenir le développement}}</legend>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label"></label>
+                            <div class="col-sm-9">
+                                <a href="https://ko-fi.com/riquet78" target="_blank" rel="noopener noreferrer" class="btn btn-default" style="background-color:#FF5E5B;border-color:#FF5E5B;color:#fff;">
+                                    <i class="fas fa-coffee"></i> {{M'offrir un café sur Ko-fi}}
+                                </a>
+                                <span class="help-block" style="margin:6px 0 0;">{{Ce plugin est gratuit et open-source. Si vous l'appréciez, vous pouvez soutenir sa maintenance sur Ko-fi.}}</span>
+                            </div>
+                        </div>
                     </fieldset>
                 </form>
             </div>
